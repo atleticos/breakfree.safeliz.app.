@@ -1,0 +1,1 @@
+import{ProgramAssistant as e}from"./program-assistant-BcDSvEMu.js";var t=e;export{t as component};

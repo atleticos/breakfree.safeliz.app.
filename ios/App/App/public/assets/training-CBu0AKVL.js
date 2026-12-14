@@ -1,0 +1,1 @@
+var e=`/assets/training-DI-ps7pf.webp`;export{e as t};

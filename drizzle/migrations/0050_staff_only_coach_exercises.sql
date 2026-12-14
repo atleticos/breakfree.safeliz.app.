@@ -1,0 +1,1 @@
+ALTER POLICY coach_ex_read ON public.coach_exercises USING (public.ces_is_staff() OR public.is_ces_admin());

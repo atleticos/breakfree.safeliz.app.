@@ -1,0 +1,1 @@
+var e=`/assets/meal-P5_-c1xK.webp`;export{e as t};

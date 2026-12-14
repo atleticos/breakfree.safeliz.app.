@@ -1,0 +1,1 @@
+function e(e){let t=e.flatMap(e=>Array.from({length:e.sets??3},(t,n)=>{let r=e.prescribed?.[n],i=e.mode===`time`?r?.reps??e.time??0:e.time&&e.time>0?e.time:(r?.reps??e.reps)*3;return{active:Math.max(0,i),rest:Math.max(0,r?.rest??e.rest)}})),n=t.reduce((e,n,r)=>e+n.active+(r<t.length-1?n.rest:0),0);return Math.ceil(n/60)}export{e as t};

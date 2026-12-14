@@ -1,0 +1,2 @@
+export function evaluationDraft(fields:Record<string,string>,step:number,place:string,startsAt:string|null){return {fields,step,place:fields['Lugar']??place,startsAt:fields['Horario']?new Date(fields['Horario']).toISOString():startsAt};}
+export function evaluationSaveCommand(draft:ReturnType<typeof evaluationDraft>,status:string,finalize=false){return {...draft,complete:finalize||status==='completed'};}

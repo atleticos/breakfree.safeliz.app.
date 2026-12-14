@@ -1,0 +1,26 @@
+{
+	"appId": "eu.virtuagym.editorialsafeliz",
+	"appName": "BreakFree Safeliz",
+	"webDir": "dist",
+	"server": {
+		"iosScheme": "capacitor",
+		"androidScheme": "https",
+		"allowNavigation": [
+			"breakfree.habitosatleticos.com",
+			"*.supabase.co",
+			"*.r2.dev",
+			"world.openfoodfacts.org"
+		]
+	},
+	"ios": {
+		"contentInset": "never",
+		"limitsNavigationsToAppBoundDomains": false,
+		"backgroundColor": "#1fa9b8"
+	},
+	"android": {
+		"allowMixedContent": false,
+		"backgroundColor": "#1fa9b8"
+	},
+	"backgroundColor": "#1fa9b8",
+	"packageClassList": []
+}

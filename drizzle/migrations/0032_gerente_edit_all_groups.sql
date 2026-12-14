@@ -1,0 +1,3 @@
+CREATE OR REPLACE FUNCTION public.ces_can_edit_group(p_key text)
+ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public'
+AS $function$ SELECT auth.uid() IS NOT NULL AND (public.is_ces_admin() OR EXISTS(SELECT 1 FROM public.staff_positions WHERE user_id=auth.uid() AND position IN ('gerente','administrador'))) AND (p_key='international' OR p_key ~ '^country:[A-Z]{2}$' OR p_key ~ '^trainer:[0-9a-f-]{36}$') $function$;

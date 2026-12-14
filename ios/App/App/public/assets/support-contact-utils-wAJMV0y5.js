@@ -1,0 +1,1 @@
+function e(e){let t=e.trim().replace(/[\s()-]/g,``);if(t===``)return``;if(!/^\+[1-9][0-9]{6,14}$/.test(t))throw Error(`Introduce un número válido con prefijo internacional.`);return t}function t(e,t){return/^\+[1-9][0-9]{6,14}$/.test(e)?`https://wa.me/${e.slice(1)}?text=${encodeURIComponent(t)}`:null}export{t as n,e as t};

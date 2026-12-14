@@ -1,0 +1,5 @@
+import type { CatalogFood } from './food-catalog';
+export type PersonalFood=CatalogFood & {personalId:string;kind:'food'|'meal';components?:CatalogFood[]|undefined};
+export function readPersonalFoods(owner:string):PersonalFood[]{try{const value:unknown=JSON.parse(localStorage.getItem(`ces-personal-foods:${owner}`)??'[]');return Array.isArray(value)?value.filter((f):f is PersonalFood=>!!f&&typeof f==='object'&&typeof f.name==='string'&&typeof f.personalId==='string'&&Number.isFinite(f.grams)&&f.grams>0&&['kcal','protein','carbs','fat'].every(key=>Number.isFinite(f[key])&&f[key]>=0)):[];}catch{return [];}}
+export function savePersonalFood(owner:string,food:CatalogFood,kind:'food'|'meal',components?:CatalogFood[]){const item:PersonalFood={...food,personalId:crypto.randomUUID(),kind,components};localStorage.setItem(`ces-personal-foods:${owner}`,JSON.stringify([...readPersonalFoods(owner),item]));return item;}
+export function removePersonalFood(owner:string,id:string){localStorage.setItem(`ces-personal-foods:${owner}`,JSON.stringify(readPersonalFoods(owner).filter(f=>f.personalId!==id)));}

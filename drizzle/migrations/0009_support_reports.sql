@@ -1,0 +1,15 @@
+CREATE TABLE public.support_agents (user_id uuid PRIMARY KEY REFERENCES public.user_roles(user_id) ON DELETE CASCADE, added_by uuid NOT NULL DEFAULT auth.uid(), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, DELETE ON public.support_agents TO authenticated;
+GRANT ALL ON public.support_agents TO service_role;
+ALTER TABLE public.support_agents ENABLE ROW LEVEL SECURITY;
+CREATE OR REPLACE FUNCTION public.ces_is_support() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$ SELECT public.is_ces_admin() OR EXISTS(SELECT 1 FROM public.support_agents a JOIN public.user_roles r ON r.user_id=a.user_id WHERE a.user_id=auth.uid() AND r.role IN ('staff','admin')) $$;
+CREATE POLICY agents_read ON public.support_agents FOR SELECT TO authenticated USING (public.ces_is_staff());
+CREATE POLICY agents_admin_insert ON public.support_agents FOR INSERT TO authenticated WITH CHECK (public.is_ces_admin() AND added_by=auth.uid() AND public.ces_is_trainer(user_id));
+CREATE POLICY agents_admin_delete ON public.support_agents FOR DELETE TO authenticated USING (public.is_ces_admin());
+CREATE TABLE public.support_reports (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), reporter_name text NOT NULL DEFAULT '', reporter_email text NOT NULL DEFAULT '', category text NOT NULL DEFAULT 'general', body text NOT NULL, device text NOT NULL DEFAULT '', status text NOT NULL DEFAULT 'open', created_at timestamptz NOT NULL DEFAULT now(), CONSTRAINT support_body_len CHECK (char_length(body) BETWEEN 5 AND 2000), CONSTRAINT support_status CHECK (status IN ('open','resolved')));
+GRANT SELECT, INSERT, UPDATE ON public.support_reports TO authenticated;
+GRANT ALL ON public.support_reports TO service_role;
+ALTER TABLE public.support_reports ENABLE ROW LEVEL SECURITY;
+CREATE POLICY reports_create ON public.support_reports FOR INSERT TO authenticated WITH CHECK (user_id=auth.uid() AND status='open');
+CREATE POLICY reports_read ON public.support_reports FOR SELECT TO authenticated USING (user_id=auth.uid() OR public.ces_is_support());
+CREATE POLICY reports_update ON public.support_reports FOR UPDATE TO authenticated USING (public.ces_is_support()) WITH CHECK (public.ces_is_support());

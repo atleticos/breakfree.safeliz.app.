@@ -1,0 +1,1 @@
+ALTER TABLE public.consultant_communication_status ADD COLUMN work_status text NOT NULL DEFAULT 'none' CHECK (work_status IN ('none','pausa','completo','medio','eventos','desactivado'));

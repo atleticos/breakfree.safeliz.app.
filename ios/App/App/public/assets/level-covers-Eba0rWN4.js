@@ -1,0 +1,1 @@
+var e=`/assets/level-beginner-K1lo_M61.webp`,t={inicial:e,principiante:e,intermedio:`/assets/level-intermediate-CKDMTcL0.webp`,avanzado:`/assets/level-advanced-DRn6Gm7Q.webp`};export{t};

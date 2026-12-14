@@ -1,0 +1,17 @@
+import { useEffect, type CSSProperties } from 'react';
+import { Check,Volume2,VolumeX,X } from 'lucide-react';
+import medal from '@/assets/medals/medal-crown.webp';
+import { playCelebrationSound, prepareCelebrationSound, playTapSound } from './celebration-sound';
+import { useAccountSettings } from './account-settings';
+import { Button } from '@/components/ui/button';
+import { Dialog,DialogContent,DialogTitle,DialogDescription } from '@/components/ui/dialog';
+export type CelebrationEvent={message:string;goal:boolean;xp:number;milestone?:boolean;title?:string;week?:number};
+export function Celebration({event,onClose}:{event:CelebrationEvent|null;onClose:()=>void}){
+ const {settings,saveSettings,t}=useAccountSettings();const muted=!settings.victorySound;
+ useEffect(()=>{const unlock=(e:Event)=>{prepareCelebrationSound();const el=e.target instanceof Element?e.target.closest('button,a,[role=button],[role=tab],[role=switch],label,summary,select'):null;if(e.type==='pointerdown'&&el&&!(el as HTMLButtonElement).disabled)playTapSound();};document.addEventListener('pointerdown',unlock);document.addEventListener('keydown',unlock);return()=>{document.removeEventListener('pointerdown',unlock);document.removeEventListener('keydown',unlock);};},[]);
+ useEffect(()=>{if(event)playCelebrationSound(event.goal);},[event]);
+ async function toggleSound(){try{await saveSettings({victorySound:muted});if(muted)playCelebrationSound(true);}catch{}}
+ if(!event)return null;
+ if(!event.goal)return <div className="activity-congratulation" role="status"><Check size={20}/><div><strong>{t('¡Bien hecho!')}</strong><span>{t(event.message)}</span></div>{event.xp>0&&<span>+{event.xp} XP</span>}<Button variant="ghost" size="icon" aria-label={t("Cerrar felicitación")} onClick={onClose}><X size={16}/></Button></div>;
+  return <Dialog open onOpenChange={open=>{if(!open)onClose();}}><DialogContent className={`goal-celebration colorful-celebration ${event.milestone?'milestone-celebration':''}`}><div className="celebration-fireworks" aria-hidden="true">{Array.from({length:4},(_,burst)=><div className={`firework firework-${burst}`} key={burst}>{Array.from({length:16},(_,ray)=><i key={ray} style={{'--ray-angle':`${ray*22.5}deg`} as CSSProperties}/>)}</div>)}</div><div className="celebration-burst" aria-hidden="true">{Array.from({length:48},(_,i)=><i key={i}/>)}</div><div className="celebration-sky"><span className="celebration-kicker">{t('¡UN PASO MÁS, UN GRAN LOGRO!')}</span><img loading="lazy" decoding="async" className="achievement-medal" src={medal} alt={t("Medalla dorada de logro")} width={816} height={816}/></div><div className="celebration-copy"><DialogTitle>{t(event.title??'¡Objetivo conseguido!')}</DialogTitle>{event.week&&<strong>{t('Semana')} {event.week} / 10</strong>}<DialogDescription>{t(event.message)}</DialogDescription>{!event.milestone&&<p>{t('Tu constancia cuenta. ¡Celebra este paso!')}</p>}{event.xp>0&&<strong className="celebration-xp">+{event.xp} XP</strong>}<Button onClick={onClose}>{t('¡A seguir sumando!')}</Button><Button variant="ghost" size="icon" className="celebration-audio" aria-label={muted?t('Activar sonido de celebración'):t('Silenciar celebración')} title={muted?t('Activar sonido'):t('Silenciar')} onClick={toggleSound}>{muted?<VolumeX size={18}/>:<Volume2 size={18}/>}</Button></div></DialogContent></Dialog>;
+}

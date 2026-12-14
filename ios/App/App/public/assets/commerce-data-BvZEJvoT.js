@@ -1,0 +1,1 @@
+import{t as e}from"./queryOptions-DmS9U0Gw.js";import{i as t,n,r}from"./commerce.functions-BQPcML8S.js";var i=()=>e({queryKey:[`commerce`,`catalog`],queryFn:()=>r(),staleTime:3e4}),a=()=>e({queryKey:[`commerce`,`referral`],queryFn:()=>n(),staleTime:3e4}),o=()=>e({queryKey:[`commerce`,`dashboard`],queryFn:()=>t(),staleTime:3e4});export{o as n,a as r,i as t};

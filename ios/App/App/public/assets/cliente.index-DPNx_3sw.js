@@ -1,0 +1,1 @@
+import{t as e}from"./program-DoxSVmBn.js";var t=e;export{t as component};

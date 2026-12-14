@@ -1,0 +1,1 @@
+CREATE POLICY "Team reads leads" ON public.staff_leads FOR SELECT TO authenticated USING (public.ces_is_staff() AND public.ces_sees_trainer(owner_id));

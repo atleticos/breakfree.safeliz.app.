@@ -1,0 +1,6 @@
+ALTER TABLE public.client_evaluations DROP CONSTRAINT client_evaluations_member_id_fkey, ADD CONSTRAINT client_evaluations_member_id_fkey FOREIGN KEY(member_id) REFERENCES public.profiles(user_id) ON DELETE CASCADE;
+ALTER TABLE public.evaluation_consents DROP CONSTRAINT evaluation_consents_member_id_fkey, ADD CONSTRAINT evaluation_consents_member_id_fkey FOREIGN KEY(member_id) REFERENCES public.profiles(user_id) ON DELETE CASCADE;
+ALTER TABLE public.evaluation_consents DROP CONSTRAINT evaluation_consents_evaluation_id_fkey, ADD CONSTRAINT evaluation_consents_evaluation_id_fkey FOREIGN KEY(evaluation_id) REFERENCES public.client_evaluations(id) ON DELETE CASCADE;
+ALTER TABLE public.stock_movements DROP CONSTRAINT stock_movements_member_id_fkey, ADD CONSTRAINT stock_movements_member_id_fkey FOREIGN KEY(member_id) REFERENCES public.profiles(user_id) ON DELETE SET NULL;
+ALTER TABLE public.consultant_certifications DROP CONSTRAINT consultant_certifications_user_id_fkey, ADD CONSTRAINT consultant_certifications_user_id_fkey FOREIGN KEY(user_id) REFERENCES public.profiles(user_id) ON DELETE CASCADE;
+ALTER TABLE public.certification_events DROP CONSTRAINT certification_events_user_id_fkey, ADD CONSTRAINT certification_events_user_id_fkey FOREIGN KEY(user_id) REFERENCES public.consultant_certifications(user_id) ON DELETE CASCADE;

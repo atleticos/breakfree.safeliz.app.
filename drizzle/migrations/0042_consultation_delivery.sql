@@ -1,0 +1,1 @@
+ALTER TABLE public.staff_consultations ADD COLUMN IF NOT EXISTS start_on date, ADD COLUMN IF NOT EXISTS delivery text NOT NULL DEFAULT '';

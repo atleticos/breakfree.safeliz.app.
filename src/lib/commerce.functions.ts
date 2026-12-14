@@ -1,0 +1,20 @@
+import { createServerFn } from '@tanstack/react-start';
+import { z } from 'zod';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+
+export type CatalogProduct = { id:string; sku:string; kind:'book'|'course'|'workshop'|'program'|'membership'; title:string; description:string; image_url:string|null; price_minor:number|null; currency:string|null; commission_rate_bps:number|null; delivery_mode:'digital'|'physical'|'included'|'service'; stock:number|null; active:boolean; country:string|null };
+export type ReferralSummary = { code:string; active:boolean; referredClients:number; completedSales:number; commissionMinor:number; currency:string|null };
+export type ReferralDashboard = { referrals:{clientId:string;name:string;source:string;attributedAt:string}[]; sales:{id:string;buyerName:string;productTitle:string;amountMinor:number;currency:string;commissionMinor:number|null;rateBps:number|null;status:string;createdAt:string}[] };
+
+export const readCatalog = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const {data,error}=await context.supabase.from('catalog_products').select('id,sku,kind,title,description,image_url,price_minor,currency,commission_rate_bps,delivery_mode,stock,active,country').order('created_at',{ascending:false});
+ if(error)throw new Error('No se pudo cargar el catálogo.'); return data as CatalogProduct[];
+});
+export const saveCatalogProduct=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>z.object({id:z.string().uuid().optional(),sku:z.string().trim().min(2).max(50),kind:z.enum(['book','course','workshop','program','membership']),title:z.string().trim().min(2).max(160),description:z.string().trim().max(1000),priceMinor:z.number().int().nonnegative().nullable(),currency:z.string().regex(/^[A-Z]{3}$/).nullable(),commissionRateBps:z.number().int().min(0).max(10000).nullable(),deliveryMode:z.enum(['digital','physical','included','service']),stock:z.number().int().nonnegative().nullable(),active:z.boolean(),country:z.string().regex(/^[A-Z]{2}$/).nullable()}).parse(input)).handler(async({context,data})=>{
+ const {data:role}=await context.supabase.from('user_roles').select('role').eq('user_id',context.userId).maybeSingle(); if(role?.role!=='staff'&&role?.role!=='admin')throw new Error('Se requiere acceso de staff.');
+ const row={sku:data.sku.toUpperCase(),kind:data.kind,title:data.title,description:data.description,price_minor:data.priceMinor,currency:data.currency,commission_rate_bps:data.commissionRateBps,delivery_mode:data.deliveryMode,stock:data.stock,active:data.active,country:data.country,updated_at:new Date().toISOString()};
+ const result=data.id?await context.supabase.from('catalog_products').update(row).eq('id',data.id):await context.supabase.from('catalog_products').insert({...row,created_by:context.userId}); if(result.error)throw new Error(/Country not permitted/.test(result.error.message)?'Solo puedes elegir los países donde trabajas.':'No se pudo guardar el producto.'); return {ok:true};
+});
+export const claimReferral=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>z.object({code:z.string().trim().min(6).max(16)}).parse(input)).handler(async({context,data})=>{const {data:result,error}=await context.supabase.rpc('ces_claim_referral',{p_code:data.code});if(error)throw new Error('El código de referido no es válido.');return result;});
+export const myReferral=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const {data,error}=await context.supabase.rpc('ces_my_referral');if(error)throw new Error('No se pudo generar el enlace de referido.');return data as unknown as ReferralSummary;});
+export const referralDashboard=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const {data,error}=await context.supabase.rpc('ces_referral_dashboard');if(error)throw new Error('No se pudo cargar el panel de comisiones.');return data as unknown as ReferralDashboard;});

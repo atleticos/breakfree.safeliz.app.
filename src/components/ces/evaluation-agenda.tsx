@@ -1,0 +1,9 @@
+import { useQuery } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Dialog,DialogContent,DialogDescription,DialogTitle } from '@/components/ui/dialog';
+import { evaluationAgenda } from '@/lib/evaluation.functions';
+import { directoryOptions } from './community-data';
+import { ClientDossier } from './client-dossier';
+export function EvaluationAgenda(){const fn=useServerFn(evaluationAgenda);const query=useQuery({queryKey:['evaluation-agenda'],queryFn:()=>fn()});const dir=useQuery(directoryOptions());const [member,setMember]=useState<string|null>(null);const name=(id:string)=>dir.data?.members?.find(m=>m.id===id)?.name??'Cliente';return <section className="ops-panel"><h1>Agenda de evaluaciones</h1><p>Las citas y notas previas se guardan dentro del expediente de cada cliente. Para programar una nueva, abre su ficha en Clientes.</p>{query.isError&&<p role="alert">{query.error.message}</p>}{query.isPending&&<p>Cargando agenda…</p>}{query.data?.map(e=><article className="well-card" key={e.id}><div className="well-card-head"><h2>{name(e.member_id)}</h2><Button onClick={()=>setMember(e.member_id)}>Abrir expediente</Button></div><p>{e.starts_at?new Date(e.starts_at).toLocaleString('es'):'Sin horario'} · {e.place} · {e.status==='completed'?'Completada':'Pendiente'}</p><p>{(e.data as Record<string,string>)['Enfermedades destacadas']}</p><p>{(e.data as Record<string,string>)['Notas previas']}</p></article>)}{query.data?.length===0&&<p>No hay citas programadas.</p>}<Dialog open={!!member} onOpenChange={o=>!o&&setMember(null)}><DialogContent className="well-dialog"><DialogTitle>{member?name(member):'Expediente'}</DialogTitle><DialogDescription>Evaluación y citas del cliente</DialogDescription>{member&&<ClientDossier memberId={member} name={name(member)}/>}</DialogContent></Dialog></section>;}

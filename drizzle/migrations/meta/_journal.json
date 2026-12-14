@@ -1,0 +1,538 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791237001400,
+      "tag": "0000_ces_private_progress_and_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791237482916,
+      "tag": "0001_profile_preferences_pin_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791237498481,
+      "tag": "0002_private_progress_photo_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791240577878,
+      "tag": "0003_country_community_and_trainer_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791240708014,
+      "tag": "0004_verify_trainer_message_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791316421906,
+      "tag": "0005_coach_referrals_catalog_commissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791316459421,
+      "tag": "0006_link_staff_assignments_to_coach_attribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791318689722,
+      "tag": "0007_workout_plans_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1791319636323,
+      "tag": "0008_coach_sees_own_clients",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1791323296693,
+      "tag": "0009_support_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791325795664,
+      "tag": "0010_program_week_access_six_day_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1791357074110,
+      "tag": "0011_workout_history_guidance",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1791393864091,
+      "tag": "0012_coach_exercises",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1791402694311,
+      "tag": "0013_staff_positions_and_usage_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1791402724504,
+      "tag": "0014_staff_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1791424317803,
+      "tag": "0015_lead_advanced_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1791425654959,
+      "tag": "0016_staff_consultations",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1791426981456,
+      "tag": "0017_add_administrador_position",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1791427899492,
+      "tag": "0018_staff_calendar_and_consult_supervision",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1791428544696,
+      "tag": "0019_assistant_country_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1791429991071,
+      "tag": "0020_manager_self_staff_edit",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1791488496646,
+      "tag": "0021_program_resources_and_assistant",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1791489009425,
+      "tag": "0022_medical_video_urls_by_language",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1791527260203,
+      "tag": "0023_community_auto_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1791528709541,
+      "tag": "0024_community_comment_edit",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1791749059675,
+      "tag": "0025_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1791789394722,
+      "tag": "0026_community_group_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1791793050740,
+      "tag": "0027_body_metric_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1791794760915,
+      "tag": "0028_community_rewards_idempotent",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1791794805427,
+      "tag": "0029_community_rewards_ledger_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1791818326735,
+      "tag": "0030_weekly_league",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1791820310986,
+      "tag": "0031_community_gerente_edit_and_country",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1791821771752,
+      "tag": "0032_gerente_edit_all_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1791822285286,
+      "tag": "0033_managers_edit_clients_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1791822472686,
+      "tag": "0034_team_reads_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1791826127080,
+      "tag": "0035_staff_countries_product_country",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1792102235242,
+      "tag": "0036_scoped_workout_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1792160634921,
+      "tag": "0037_routine_covers",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1792161954009,
+      "tag": "0038_official_program_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1792162259990,
+      "tag": "0039_directory_trainer_last_active",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1792685440451,
+      "tag": "0040_unlock_all_weeks_and_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1792688371527,
+      "tag": "0041_editable_program_routines",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1793651882034,
+      "tag": "0042_consultation_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1794425130313,
+      "tag": "0043_delete_my_account",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1794904066996,
+      "tag": "0044_tighten_shared_file_and_notification_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1794906295423,
+      "tag": "0045_technical_support_contact",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1794919165282,
+      "tag": "0046_harden_delete_account_and_shared_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1794999932055,
+      "tag": "0047_technical_support_contact_manager_edit",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1795372431197,
+      "tag": "0048_owner_bound_shared_media_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1795456496080,
+      "tag": "0049_scope_shared_content_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1795459036543,
+      "tag": "0050_staff_only_coach_exercises",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1795461276449,
+      "tag": "0051_public_support_contact",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1795464997110,
+      "tag": "0052_gestor_control_position",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1795465402090,
+      "tag": "0053_gestor_control_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1795466619882,
+      "tag": "0054_controller_activity_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1795467365370,
+      "tag": "0055_fix_controller_activity",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1795467603390,
+      "tag": "0056_assistant_team_sales",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1795467881396,
+      "tag": "0057_controller_activity_period",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1795604705667,
+      "tag": "0058_staff_multiple_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1795631055564,
+      "tag": "0059_staff_roles_keep_extras",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1795775082744,
+      "tag": "0060_staff_client_body_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1795785852383,
+      "tag": "0061_consultant_communication_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1795786379192,
+      "tag": "0062_consultant_work_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1795789056788,
+      "tag": "0063_global_summary_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1795982385122,
+      "tag": "0064_assistant_assign_clients",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1796038118361,
+      "tag": "0065_assistant_team_usage_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1796819003537,
+      "tag": "0066_directory_member_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1797160243472,
+      "tag": "0067_evaluation_wellness_stock_certification",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1797165487267,
+      "tag": "0068_wellness_owner_edits_and_guard_evaluation",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1797165595221,
+      "tag": "0069_staff_evaluation_reports_and_candidate_activation",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1797166170649,
+      "tag": "0070_new_records_account_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1797166357722,
+      "tag": "0071_sync_dated_daily_habits",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1797166525124,
+      "tag": "0072_guard_pending_consultant_positions",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1797166718785,
+      "tag": "0073_qualify_dated_habit_metric",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1797166820296,
+      "tag": "0074_sync_only_recorded_habits",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1797167984094,
+      "tag": "0075_member_self_signed_consents",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+CREATE FUNCTION public.ces_is_trainer(p_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=p_id AND role IN ('staff','admin')) $$;
+REVOKE ALL ON FUNCTION public.ces_is_trainer(uuid) FROM PUBLIC; GRANT EXECUTE ON FUNCTION public.ces_is_trainer(uuid) TO authenticated;
+ALTER POLICY messages_create ON public.trainer_messages WITH CHECK(sender_id=auth.uid() AND (auth.uid()=member_id OR auth.uid()=trainer_id) AND EXISTS(SELECT 1 FROM public.community_memberships m WHERE m.user_id=member_id AND m.trainer_id=trainer_messages.trainer_id) AND public.ces_is_trainer(trainer_id));
+CREATE FUNCTION public.ces_community_author() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NEW.author_id <> auth.uid() THEN RAISE EXCEPTION 'Invalid author'; END IF; SELECT COALESCE(display_name,'Atleta') INTO NEW.author_name FROM public.profiles WHERE user_id=auth.uid(); IF NEW.author_name IS NULL THEN NEW.author_name:='Atleta'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER community_post_author BEFORE INSERT ON public.community_posts FOR EACH ROW EXECUTE FUNCTION public.ces_community_author();
+CREATE TRIGGER community_comment_author BEFORE INSERT ON public.community_comments FOR EACH ROW EXECUTE FUNCTION public.ces_community_author();

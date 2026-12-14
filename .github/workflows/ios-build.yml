@@ -1,0 +1,25 @@
+name: Compilar iOS en la nube
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias y sincronizar iOS
+        run: |
+          npm install
+          npm run build:ios
+
+      - name: Verificar proyecto iOS y Pods
+        run: |
+          ls -la ios/App

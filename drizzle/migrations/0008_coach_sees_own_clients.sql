@@ -1,0 +1,11 @@
+CREATE OR REPLACE FUNCTION public.ces_community_directory()
+ RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
+AS $function$ BEGIN
+IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Authentication required'; END IF;
+IF public.ces_is_staff() THEN RETURN jsonb_build_object('members',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',p.user_id,'name',p.display_name,'country',m.country,'trainerId',m.trainer_id,'phone',p.basics->>'phone','address',p.basics->>'address') ORDER BY p.display_name),'[]'::jsonb) FROM public.profiles p LEFT JOIN public.community_memberships m ON m.user_id=p.user_id WHERE NOT EXISTS(SELECT 1 FROM public.user_roles r WHERE r.user_id=p.user_id AND r.role IN ('staff','admin')) AND (public.is_ces_admin() OR m.trainer_id=auth.uid())),'trainers',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',r.user_id,'name',COALESCE(p.display_name,'Entrenador'))),'[]'::jsonb) FROM public.user_roles r LEFT JOIN public.profiles p ON p.user_id=r.user_id WHERE r.role IN ('staff','admin') AND (public.is_ces_admin() OR r.user_id=auth.uid())));
+END IF;
+RETURN jsonb_build_object('membership',(SELECT jsonb_build_object('country',m.country,'trainerId',m.trainer_id,'trainerName',COALESCE(p.display_name,'Entrenador')) FROM public.community_memberships m LEFT JOIN public.profiles p ON p.user_id=m.trainer_id WHERE m.user_id=auth.uid())); END $function$;
+DROP POLICY IF EXISTS assign_read ON public.workout_plan_assignments;
+CREATE POLICY assign_read ON public.workout_plan_assignments FOR SELECT TO authenticated USING (member_id=auth.uid() OR public.is_ces_admin() OR (public.ces_is_staff() AND EXISTS(SELECT 1 FROM public.community_memberships m WHERE m.user_id=member_id AND m.trainer_id=auth.uid())));
+DROP POLICY IF EXISTS assign_insert ON public.workout_plan_assignments;
+CREATE POLICY assign_insert ON public.workout_plan_assignments FOR INSERT TO authenticated WITH CHECK (public.ces_is_staff() AND assigned_by=auth.uid() AND NOT public.ces_is_trainer(member_id) AND (public.is_ces_admin() OR EXISTS(SELECT 1 FROM public.community_memberships m WHERE m.user_id=member_id AND m.trainer_id=auth.uid())));

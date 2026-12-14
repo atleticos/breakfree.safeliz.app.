@@ -1,0 +1,5 @@
+import {createFileRoute,redirect} from '@tanstack/react-router';
+import {Admin} from '@/components/ces/admin';
+import {supabase} from '@/integrations/supabase/client';
+import {metadata} from '@/components/ces/model';
+export const Route=createFileRoute('/_authenticated/admin')({validateSearch:(s:Record<string,unknown>):{country?:string;period?:string;goalState?:string;q?:string}=>({...(typeof s['country']==='string'?{country:s['country']}:{}),...(typeof s['period']==='string'?{period:s['period']}:{}),...(typeof s['goalState']==='string'?{goalState:s['goalState']}:{}),...(typeof s['q']==='string'?{q:s['q']}:{})}),beforeLoad:async()=>{const {data:sess}=await supabase.auth.getSession();const id=sess.session?.user.id;if(!id)throw redirect({to:'/auth'});const {data,error}=await supabase.from('user_roles').select('role').eq('user_id',id).maybeSingle();if(error)return;if(data?.role!=='admin'&&data?.role!=='staff')throw redirect({to:'/cliente'});},head:()=>metadata('Administración','Gestión del centro CES / Break Free.'),component:Admin});

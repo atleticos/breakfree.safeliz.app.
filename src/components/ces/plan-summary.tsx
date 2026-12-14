@@ -1,0 +1,6 @@
+import { useCES } from './provider';
+import { useAccountSettings } from './account-settings';
+import { mealPlans } from './meal-plan-data';
+import { planEntries } from './plan-entries';
+import { nutritionTotals } from './nutrition-model';
+export function PlanSummary(){const {progress}=useCES();const {settings,t}=useAccountSettings();const plan=mealPlans.find(p=>p.id===progress.selectedPlanId);if(!plan)return null;const target=nutritionTotals(planEntries(plan,settings.language));const actual=nutritionTotals(progress.foods??[]);return <section className="daily-plan-summary"><header><div><span className="eyebrow">{t('TU PLAN DEL DÍA')}</span><h2>{t('Menú')} {plan.target} · {plan.number}</h2></div><span>{t('Registrado / plan')}</span></header><div className="plan-comparison">{(['kcal','protein','carbs','fat'] as const).map(key=><div key={key}><span>{t({kcal:'Calorías',protein:'Proteínas',carbs:'Hidratos',fat:'Grasas'}[key])}</span><strong>{Math.round(actual[key])} <small>/ {Math.round(target[key])} {key==='kcal'?'kcal':'g'}</small></strong><progress max={target[key]||1} value={Math.min(actual[key],target[key])}/><small>{Math.round(actual[key]/(target[key]||1)*100)}%</small></div>)}</div><p>{t('Comparación de alimentos registrados, no confirmación de consumo. Calorías y macros aproximados.')}</p></section>;}

@@ -1,0 +1,4 @@
+import type { FoodEntry } from './model';
+export const mealNames=['Desayuno','Almuerzo','Merienda','Cena'];
+export function nutritionTotals(foods:FoodEntry[]){return foods.filter(f=>!f.notEaten).reduce((t,f)=>({kcal:t.kcal+f.kcal,protein:t.protein+f.protein,carbs:t.carbs+f.carbs,fat:t.fat+f.fat}),{kcal:0,protein:0,carbs:0,fat:0});}
+export function scaledFood(food:Omit<FoodEntry,'id'|'meal'>,grams:number){const ratio=grams/food.grams;return {...food,grams,kcal:Math.round(food.kcal*ratio),protein:Math.round(food.protein*ratio*10)/10,carbs:Math.round(food.carbs*ratio*10)/10,fat:Math.round(food.fat*ratio*10)/10};}

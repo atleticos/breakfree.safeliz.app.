@@ -1,0 +1,5 @@
+import {describe,expect,it,vi} from 'vitest';
+import {registerOfflineApp} from '@/lib/pwa';
+import {metadata,initialProgress} from '@/components/ces/model';
+describe('Offline preview safety',()=>{it('unregisters only the app shell in development',async()=>{const app=vi.fn().mockResolvedValue(true);const messaging=vi.fn();Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:{getRegistrations:async()=>[{active:{scriptURL:'http://localhost/sw.js'},unregister:app},{active:{scriptURL:'http://localhost/firebase-messaging-sw.js'},unregister:messaging}]}});await registerOfflineApp();expect(app).toHaveBeenCalledOnce();expect(messaging).not.toHaveBeenCalled();});});
+describe('CES data defaults',()=>{it('has stable daily state',()=>{expect(initialProgress.completed).toEqual([]);expect(initialProgress.water).toBe(0);expect(initialProgress.xp).toBe(0);expect(initialProgress.coins).toBe(0);});it('has distinct leaf metadata',()=>{expect(metadata('Mi perfil','Datos privados').meta[0]).toEqual({title:'Mi perfil · CES / Break Free'});});});

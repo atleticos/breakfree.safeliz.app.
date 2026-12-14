@@ -1,0 +1,1 @@
+import{n as e,t}from"./createServerFn-CfQAt68m.js";import{t as n}from"./auth-middleware-JDjVgB0Q.js";var r=t({method:`POST`}).middleware([n]).handler(e(`45d7e789e79f611e5e9f38adfa0a95147b376d6cefb752280efd53d4b290684b`));export{r as t};

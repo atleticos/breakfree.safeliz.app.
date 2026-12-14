@@ -1,0 +1,6 @@
+DROP POLICY IF EXISTS assign_read ON public.workout_plan_assignments;
+CREATE POLICY assign_read ON public.workout_plan_assignments FOR SELECT TO authenticated USING (member_id = auth.uid() OR (public.ces_is_staff() AND (public.is_ces_admin() OR EXISTS (SELECT 1 FROM public.community_memberships m WHERE m.user_id = member_id AND public.ces_sees_trainer(m.trainer_id)))));
+DROP POLICY IF EXISTS assign_insert ON public.workout_plan_assignments;
+CREATE POLICY assign_insert ON public.workout_plan_assignments FOR INSERT TO authenticated WITH CHECK (public.ces_is_staff() AND assigned_by = auth.uid() AND NOT public.ces_is_trainer(member_id) AND (public.is_ces_admin() OR EXISTS (SELECT 1 FROM public.community_memberships m WHERE m.user_id = member_id AND public.ces_sees_trainer(m.trainer_id))));
+DROP POLICY IF EXISTS assign_delete ON public.workout_plan_assignments;
+CREATE POLICY assign_delete ON public.workout_plan_assignments FOR DELETE TO authenticated USING (public.ces_is_staff() AND (public.is_ces_admin() OR EXISTS (SELECT 1 FROM public.community_memberships m WHERE m.user_id = member_id AND public.ces_sees_trainer(m.trainer_id))));

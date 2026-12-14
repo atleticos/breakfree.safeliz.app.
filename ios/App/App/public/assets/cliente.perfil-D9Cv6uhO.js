@@ -1,0 +1,1 @@
+import{Profile as e}from"./profile-CIdnMjJV.js";var t=e;export{t as component};
